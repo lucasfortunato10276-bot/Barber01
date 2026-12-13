@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='9' fill='%2309090B' stroke='%23E5B93C' stroke-width='2.2'/%3E%3Cpath d='M12 28L28 12' stroke='%23E5B93C' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='3' fill='none' stroke='%23FFFFFF' stroke-width='1.8'/%3E%3Ccircle cx='13' cy='27' r='3' fill='none' stroke='%23FFFFFF' stroke-width='1.8'/%3E%3Cpath d='M15.5 14.5L28 27' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M15.5 25.5L21 20' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Barber Club — Barbearia & Estilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* CSS do Header embutido com respiro lateral */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 1000;
+      background: rgba(9, 9, 11, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .site-header-inner {
+      width: 100%;
+      max-width: 1180px;
+      height: 100%;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .site-header .brand svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .site-header .brand > div {
+      min-width: 0;
+    }
+
+    .site-header .brand-name {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .site-header .brand-sub {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e5b93c;
+      font-weight: 700;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .site-header .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .site-header .nav-desktop a:not(.btn-gold) {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #d4d4d8;
+      padding: 6px 4px;
+      transition: color 0.25s ease;
+    }
+
+    .site-header .nav-desktop a:not(.btn-gold):hover {
+      color: #e5b93c;
+    }
+
+    .site-header .nav-desktop .btn-gold {
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .site-header .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4.5px;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 0 9px;
+      flex-shrink: 0;
+    }
+
+    .site-header .menu-toggle span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .site-header .menu-toggle.active span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .site-header .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .site-header .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    .site-header .mobile-menu {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      width: 100%;
+      background: #111114;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 16px 24px 24px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 999;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .site-header .mobile-menu.open {
+      display: flex;
+    }
+
+    .site-header .mobile-menu a:not(.btn-gold) {
+      padding: 12px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .site-header .mobile-menu a:not(.btn-gold):hover {
+      color: #e5b93c;
+    }
+
+    .site-header .mobile-menu .btn-gold {
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .site-header {
+        height: 76px;
+      }
+
+      .site-header-inner {
+        padding-left: 36px;
+        padding-right: 36px;
+      }
+
+      .site-header .brand svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .site-header .brand-name {
+        font-size: 1.22rem;
+      }
+
+      .site-header .brand-sub {
+        font-size: 0.65rem;
+      }
+
+      .site-header .menu-toggle,
+      .site-header .mobile-menu {
+        display: none !important;
+      }
+
+      .site-header .nav-desktop {
+        display: flex;
+      }
+
+      .site-header .mobile-menu {
+        top: 76px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#inicio" class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="9" stroke="#D4AF37" stroke-width="1.8" />
+          <path d="M12 28L28 12" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+          <circle cx="13" cy="13" r="3" stroke="#F5F5F7" stroke-width="1.6" />
+          <circle cx="13" cy="27" r="3" stroke="#F5F5F7" stroke-width="1.6" />
+          <path d="M15.5 14.5L28 27" stroke="#F5F5F7" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M15.5 25.5L21 20" stroke="#F5F5F7" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <div>
+          <span class="brand-name">Imperial Barber</span>
+          <span class="brand-sub">Barber Club</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+        <a href="#" class="btn-gold" data-service="Agendamento Geral">Agendar no WhatsApp</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+      <a href="#" class="btn-gold" data-service="Agendamento Geral">Agendar no WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <span class="eyebrow">Tradição & Precisão</span>
+        <h1>Seu visual alinhado com <span>precisão</span> e estilo.</h1>
+        <p>Cortes clássicos, degradês limpos e barba na navalha com atendimento rápido e direto pelo WhatsApp.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn-gold" data-service="Corte ou Barba">Agendar Horário no WhatsApp</a>
+          <a href="#servicos" class="btn-outline">Ver Serviços e Preços</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span>Tabela de Serviços</span>
+          <h2>Serviços & Preços</h2>
+          <p>Escolha o serviço desejado para abrir a conversa no WhatsApp com a mensagem pronta.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <img class="service-img" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80" alt="Corte degradê masculino" />
+            <div class="service-body">
+              <div>
+                <div class="service-top">
+                  <h3>Corte Degradê</h3>
+                  <span class="price">R$ 45</span>
+                </div>
+                <p>Acabamento navalhado, transição suave e finalização com pomada modeladora.</p>
+              </div>
+              <a href="#" class="btn-gold" data-service="Corte Degradê (R$ 45)">Agendar no WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img class="service-img" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80" alt="Barba aparada e alinhada" />
+            <div class="service-body">
+              <div>
+                <div class="service-top">
+                  <h3>Barba Completa</h3>
+                  <span class="price">R$ 35</span>
+                </div>
+                <p>Alinhamento na navalha, toalha quente e óleo hidratante para os fios.</p>
+              </div>
+              <a href="#" class="btn-gold" data-service="Barba Completa (R$ 35)">Agendar no WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img class="service-img" src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80" alt="Corte e barba combinados" />
+            <div class="service-body">
+              <div>
+                <div class="service-top">
+                  <h3>Combo Corte + Barba</h3>
+                  <span class="price">R$ 70</span>
+                </div>
+                <p>Pacote completo com corte à escolha e barba alinhada na mesma sessão.</p>
+              </div>
+              <a href="#" class="btn-gold" data-service="Combo Corte + Barba (R$ 70)">Agendar no WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img class="service-img" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80" alt="Corte social clássico" />
+            <div class="service-body">
+              <div>
+                <div class="service-top">
+                  <h3>Corte Social / Clássico</h3>
+                  <span class="price">R$ 40</span>
+                </div>
+                <p>Corte na tesoura e máquina com caimento limpo para o dia a dia ou trabalho.</p>
+              </div>
+              <a href="#" class="btn-gold" data-service="Corte Social / Clássico (R$ 40)">Agendar no WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img class="service-img" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=900&q=80" alt="Acabamento de cabelo e sobrancelha" />
+            <div class="service-body">
+              <div>
+                <div class="service-top">
+                  <h3>Pezinho & Sobrancelha</h3>
+                  <span class="price">R$ 20</span>
+                </div>
+                <p>Manutenção rápida de contornos, nuca e desenho natural da sobrancelha.</p>
+              </div>
+              <a href="#" class="btn-gold" data-service="Pezinho & Sobrancelha (R$ 20)">Agendar no WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <img class="service-img" src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80" alt="Pigmentação e alinhamento capilar" />
+            <div class="service-body">
+              <div>
+                <div class="service-top">
+                  <h3>Pigmentação Capilar</h3>
+                  <span class="price">R$ 30</span>
+                </div>
+                <p>Correção sutil de falhas e reforço do contorno com acabamento natural.</p>
+              </div>
+              <a href="#" class="btn-gold" data-service="Pigmentação Capilar (R$ 30)">Agendar no WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt" id="galeria">
+      <div class="container">
+        <div class="section-header reveal">
+          <span>Portfólio</span>
+          <h2>Galeria de Estilos</h2>
+          <p>Referências de cortes e acabamentos feitos na cadeira.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" alt="Mid Fade alinhado" />
+            <div class="gallery-caption">Mid Fade Alinhado</div>
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Barba desenhada" />
+            <div class="gallery-caption">Barba Desenhada</div>
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=80" alt="Corte clássico na tesoura" />
+            <div class="gallery-caption">Clássico na Tesoura</div>
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80" alt="Degradê com acabamento" />
+            <div class="gallery-caption">Degradê & Acabamento</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="cta-box reveal">
+          <span>Atendimento Rápido</span>
+          <h2>Garanta seu horário hoje mesmo</h2>
+          <p>Clique no botão abaixo para falar direto com a barbearia pelo WhatsApp e verificar os horários disponíveis.</p>
+          <a href="#" class="btn-gold" data-service="Consulta de Horários">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Imperial Barber Club</h4>
+          <p>Estilo masculino, precisão nos detalhes e agendamento direto pelo WhatsApp.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a href="#inicio">Início</a>
+          <a href="#servicos">Serviços e Preços</a>
+          <a href="#galeria">Galeria de Estilos</a>
+          <a href="#contato">Agendamento</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Funcionamento</h4>
+          <p>Terça a Sexta: 09h às 20h</p>
+          <p>Sábado: 08h às 18h</p>
+          <p>Domingo e Segunda: Fechado</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Endereço & Contato</h4>
+          <p>Rua Exemplo, 123 — Centro</p>
+          <p>Nova Iguaçu - RJ</p>
+          <a href="#" data-service="Informações e Localização">WhatsApp: (21) 99999-9999</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Imperial Barber Club. Todos os direitos reservados.</span>
+        <span>Template HTML / CSS / JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
